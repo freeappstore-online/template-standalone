@@ -10,7 +10,7 @@ export const fas = initApp({ appId: "APPID" });
 // The topbar is for navigation only; the app's name shows in the bottom bar.
 // Add one entry per primary screen; `title` becomes the browser tab title.
 // Settings and About are not screens: they live behind the topbar's settings
-// button (Shell's built-in Profile/Settings page, `about` at its bottom).
+// button (Shell's built-in Settings page, `about` at its bottom).
 const NAV: NavItem[] = [
   { label: "Home", href: "/", title: "APPNAME_JS", icon: <Icon d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" /> },
   { label: "List", href: "/list", title: "List — APPNAME_JS", icon: <Icon d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /> },
@@ -39,13 +39,13 @@ export default function App() {
 
   const Screen = SCREENS[path] ?? Home;
 
-  // signIn={false}: this app keeps its data on the device and needs no account,
-  // so the topbar's settings button opens Settings (theme, text size, install,
-  // About) with no sign-in. Remove it only when a feature needs an account.
-  // The 16px bottom bar shows the app's name with "Save to home screen" in a
-  // browser tab, and with the app's address once installed.
+  // No account: the topbar's settings icon opens Settings (your preferences, theme,
+  // text size, install, About). Declare preferences with the settings prop and read
+  // them with useSetting(key). Add signIn only when a feature needs an account.
+  // The 16px bottom bar shows the app's name with "Install app" (worded per
+  // device) in a browser tab, and with the app's address once installed.
   return (
-    <Shell app={fas} appName={"APPNAME_JS"} nav={NAV} onNavigate={navigate} about={ABOUT} signIn={false}>
+    <Shell app={fas} appName={"APPNAME_JS"} nav={NAV} onNavigate={navigate} about={ABOUT}>
       <div className="mx-auto w-full max-w-3xl p-4 sm:p-8">
         <Screen />
       </div>
